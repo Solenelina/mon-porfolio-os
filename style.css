@@ -1,0 +1,601 @@
+/* -----------------------------------------------------------
+   1. VARIABLES & RESET (SOLÈNE OS)
+----------------------------------------------------------- */
+:root {
+    /* OS Colors */
+    --desktop-bg: #0f0f1a;
+    /* Fallback */
+    --taskbar-bg: rgba(20, 20, 30, 0.7);
+    --window-bg: rgba(30, 30, 40, 0.85);
+    --window-header: rgba(40, 40, 50, 0.9);
+    --text-main: #ffffff;
+    --text-muted: #a0a0b0;
+    --accent: #7000ff;
+    --accent-hover: #9040ff;
+
+    /* Glassmorphism */
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --backdrop-blur: blur(12px);
+
+    /* Z-Indices */
+    --z-icon: 1;
+    --z-window: 10;
+    --z-taskbar: 1000;
+    --z-start-menu: 1001;
+    --z-boot: 9999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    /* OS feel */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--desktop-bg);
+    background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+    /* Abstract Gradient */
+    background-size: cover;
+    background-position: center;
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    /* No scrolling on desktop */
+}
+
+/* -----------------------------------------------------------
+   2. BOOT SCREEN
+----------------------------------------------------------- */
+#boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: #0f0;
+    font-family: 'JetBrains Mono', monospace;
+    z-index: var(--z-boot);
+    display: flex;
+    align-items: flex-start;
+    padding: 40px;
+}
+
+.boot-content {
+    width: 100%;
+    max-width: 600px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    border: 2px solid #0f0;
+    margin-top: 20px;
+    padding: 2px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #0f0;
+    width: 0%;
+    transition: width 3s linear;
+}
+
+/* -----------------------------------------------------------
+   3. DESKTOP ICONS
+----------------------------------------------------------- */
+#desktop {
+    width: 100%;
+    height: calc(100vh - 50px);
+    /* Minus taskbar */
+    position: relative;
+    padding: 20px;
+}
+
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 20px;
+    height: 100%;
+    align-content: flex-start;
+    width: fit-content;
+}
+
+.icon {
+    width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.icon:active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.icon-img {
+    font-size: 40px;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3));
+}
+
+.icon-label {
+    font-size: 12px;
+    text-align: center;
+    text-shadow: 0 1px 2px black;
+    font-weight: 500;
+}
+
+/* -----------------------------------------------------------
+   4. WINDOW SYSTEM
+----------------------------------------------------------- */
+.window {
+    position: absolute;
+    background: var(--window-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    border: var(--glass-border);
+    border-radius: 10px;
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    flex-direction: column;
+    min-width: 300px;
+    min-height: 200px;
+    width: 600px;
+    /* Default */
+    height: 400px;
+    /* Default */
+    resize: both;
+    overflow: hidden;
+    animation: pop-in 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop-in {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.window-header {
+    height: 36px;
+    background: var(--window-header);
+    border-bottom: var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    cursor: grab;
+    /* Draggable area */
+}
+
+.window-header:active {
+    cursor: grabbing;
+}
+
+.window-title {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.win-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 8px;
+    color: transparent;
+    transition: 0.2s;
+}
+
+.win-btn:hover {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.win-btn.close {
+    background: #ff5f56;
+}
+
+.win-btn.min {
+    background: #ffbd2e;
+}
+
+.win-btn.max {
+    background: #27c93f;
+}
+
+.window-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    color: var(--text-main);
+    user-select: text;
+    /* Allow text selection inside windows */
+}
+
+/* Scrollbar */
+.window-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.window-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.window-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+/* -----------------------------------------------------------
+   5. WINDOW CONTENT STYLES
+----------------------------------------------------------- */
+/* About Profile */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+}
+
+.profile-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.role {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.status {
+    color: #00ff88;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.timeline-list {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.timeline-list li {
+    margin-bottom: 5px;
+}
+
+/* Projects Grid */
+.grid-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+.file-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.file-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.file-icon {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.file-name {
+    font-size: 12px;
+    text-align: center;
+    word-break: break-all;
+}
+
+/* Skills Bars */
+.skill-category {
+    margin-bottom: 20px;
+}
+
+.skill-category h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+.bar-container {
+    margin-bottom: 8px;
+}
+
+.bar-label {
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+}
+
+.bar-fill {
+    height: 6px;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+/* Contact */
+.center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.os-btn {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    transition: 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.os-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Terminal */
+.terminal-body {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+}
+
+.terminal-line {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.prompt {
+    color: #0f0;
+}
+
+#terminal-input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    flex: 1;
+    outline: none;
+}
+
+/* -----------------------------------------------------------
+   6. TASKBAR
+----------------------------------------------------------- */
+#taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: var(--taskbar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: var(--glass-border);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    z-index: var(--z-taskbar);
+    justify-content: space-between;
+}
+
+.start-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.start-btn:hover,
+.start-btn.active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.start-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.start-btn span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.taskbar-apps {
+    flex: 1;
+    display: flex;
+    gap: 5px;
+    padding-left: 10px;
+}
+
+.taskbar-item {
+    padding: 5px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 150px;
+    border-bottom: 2px solid transparent;
+}
+
+.taskbar-item.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom-color: var(--accent);
+}
+
+.system-tray {
+    padding: 0 15px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* -----------------------------------------------------------
+   7. START MENU
+----------------------------------------------------------- */
+#start-menu {
+    position: fixed;
+    bottom: 60px;
+    /* Above taskbar */
+    left: 10px;
+    width: 300px;
+    background: rgba(30, 30, 40, 0.95);
+    backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: 8px;
+    z-index: var(--z-start-menu);
+    display: none;
+    /* Hidden by default */
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: slide-up 0.2s ease;
+}
+
+@keyframes slide-up {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+#start-menu.show {
+    display: flex;
+}
+
+.start-header {
+    padding: 20px;
+    background: linear-gradient(45deg, var(--accent), #ff0055);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.start-header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.start-header span {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.start-items {
+    padding: 10px;
+}
+
+.start-item {
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.start-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.start-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 5px 0;
+}
+
+/* -----------------------------------------------------------
+   8. RESPONSIVE (MOBILE)
+----------------------------------------------------------- */
+@media (max-width: 768px) {
+    .window {
+        width: 100% !important;
+        height: calc(100% - 50px) !important;
+        top: 0 !important;
+        left: 0 !important;
+        border-radius: 0;
+    }
+
+    .window-header {
+        border-radius: 0;
+    }
+
+    .desktop-icons {
+        flex-direction: row;
+        align-content: flex-start;
+    }
+
+    #start-menu {
+        width: 100%;
+        left: 0;
+        bottom: 50px;
+        border-radius: 10px 10px 0 0;
+    }
+}

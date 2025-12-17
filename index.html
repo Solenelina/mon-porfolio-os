@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" href="images/iconMS.ico" type="image/x-icon">
+    <title>SolèneOS | Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- BOOT SCREEN -->
+    <div id="boot-screen">
+        <div class="boot-content">
+            <div class="bios-text">
+                <p>SolèneOS BIOS v1.0.4</p>
+                <p>Copyright (C) 2025 Solène Martin</p>
+                <br>
+                <p>CPU: Creative Processor @ 100% Capacity</p>
+                <p>RAM: Full Stack Memory OK</p>
+                <br>
+                <p>Loading System...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESKTOP ENVIRONMENT -->
+    <main id="desktop">
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="icon" onclick="openWindow('about')">
+                <div class="icon-img">👤</div>
+                <span class="icon-label">About Me</span>
+            </div>
+            <div class="icon" onclick="openWindow('projects')">
+                <div class="icon-img">📁</div>
+                <span class="icon-label">Projects</span>
+            </div>
+            <div class="icon" onclick="openWindow('skills')">
+                <div class="icon-img">⚡</div>
+                <span class="icon-label">Skills</span>
+            </div>
+            <div class="icon" onclick="openWindow('contact')">
+                <div class="icon-img">📧</div>
+                <span class="icon-label">Contact</span>
+            </div>
+            <div class="icon" onclick="openWindow('terminal')">
+                <div class="icon-img">💻</div>
+                <span class="icon-label">Terminal</span>
+            </div>
+        </div>
+
+        <!-- WINDOWS (Hidden by default) -->
+
+        <!-- 1. ABOUT WINDOW -->
+        <div id="window-about" class="window" style="display: none; top: 10%; left: 10%;">
+            <div class="window-header">
+                <div class="window-title">👤 About Me</div>
+                <div class="window-controls">
+                    <button class="win-btn min" onclick="minimizeWindow('about')">_</button>
+                    <button class="win-btn max" onclick="maximizeWindow('about')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('about')">×</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="profile-header">
+                    <img src="images/profil2.png" alt="Solène Martin" class="profile-pic">
+                    <div class="profile-info">
+                        <h2>Solène Martin</h2>
+                        <p class="role">Creative Developer & Project Manager</p>
+                        <p class="status">🟢 Available for work</p>
+                    </div>
+                </div>
+                <div class="profile-bio">
+                    <h3>My Mission</h3>
+                    <p>I bridge the gap between <strong>complex code</strong> and <strong>beautiful design</strong>.
+                        With a background in Computer Science and a passion for UX, I build digital experiences that
+                        feel alive.</p>
+
+                    <h3>Timeline</h3>
+                    <ul class="timeline-list">
+                        <li><strong>2023-Now:</strong> Alternance & BUT Info</li>
+                        <li><strong>2022:</strong> Stage Mobility Online</li>
+                        <li><strong>2021:</strong> DUT Informatique</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PROJECTS WINDOW -->
+        <div id="window-projects" class="window"
+            style="display: none; top: 15%; left: 15%; width: 800px; height: 500px;">
+            <div class="window-header">
+                <div class="window-title">📁 Projects</div>
+                <div class="window-controls">
+                    <button class="win-btn min" onclick="minimizeWindow('projects')">_</button>
+                    <button class="win-btn max" onclick="maximizeWindow('projects')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('projects')">×</button>
+                </div>
+            </div>
+            <div class="window-body grid-view">
+                <!-- Project File 1 -->
+                <div class="file-item" onclick="openWindow('project-btsplay')">
+                    <div class="file-icon">📄</div>
+                    <span class="file-name">BTSPlay.php</span>
+                </div>
+                <!-- Project File 2 -->
+                <div class="file-item" onclick="openWindow('project-classroom')">
+                    <div class="file-icon">📄</div>
+                    <span class="file-name">Classroom.js</span>
+                </div>
+                <!-- Project File 3 -->
+                <div class="file-item" onclick="openWindow('project-mobility')">
+                    <div class="file-icon">📊</div>
+                    <span class="file-name">Mobility.sql</span>
+                </div>
+                <!-- Project File 4 -->
+                <div class="file-item" onclick="openWindow('project-rist')">
+                    <div class="file-icon">📱</div>
+                    <span class="file-name">RIST.app</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. SKILLS WINDOW -->
+        <div id="window-skills" class="window" style="display: none; top: 20%; left: 20%;">
+            <div class="window-header">
+                <div class="window-title">⚡ Skills</div>
+                <div class="window-controls">
+                    <button class="win-btn min" onclick="minimizeWindow('skills')">_</button>
+                    <button class="win-btn max" onclick="maximizeWindow('skills')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('skills')">×</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <h3>Frontend</h3>
+                        <div class="bar-container">
+                            <div class="bar-label">HTML/CSS</div>
+                            <div class="bar-fill" style="width: 95%"></div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">JavaScript</div>
+                            <div class="bar-fill" style="width: 85%"></div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">React</div>
+                            <div class="bar-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <h3>Backend</h3>
+                        <div class="bar-container">
+                            <div class="bar-label">PHP</div>
+                            <div class="bar-fill" style="width: 80%"></div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">SQL</div>
+                            <div class="bar-fill" style="width: 85%"></div>
+                        </div>
+                        <div class="bar-container">
+                            <div class="bar-label">Java</div>
+                            <div class="bar-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. CONTACT WINDOW -->
+        <div id="window-contact" class="window" style="display: none; top: 25%; left: 25%; width: 400px;">
+            <div class="window-header">
+                <div class="window-title">📧 Contact</div>
+                <div class="window-controls">
+                    <button class="win-btn min" onclick="minimizeWindow('contact')">_</button>
+                    <button class="win-btn max" onclick="maximizeWindow('contact')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('contact')">×</button>
+                </div>
+            </div>
+            <div class="window-body center-content">
+                <h3>Let's Connect!</h3>
+                <p>Ready to start a project?</p>
+                <div class="contact-links">
+                    <a href="mailto:solenelina@gmail.com" class="os-btn">Send Email</a>
+                    <a href="https://www.linkedin.com/in/sol%C3%A8ne-martin-a1ba06263/" target="_blank"
+                        class="os-btn">LinkedIn</a>
+                    <a href="https://github.com/Solenelina" target="_blank" class="os-btn">GitHub</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. TERMINAL WINDOW -->
+        <div id="window-terminal" class="window"
+            style="display: none; top: 30%; left: 30%; background: #000; color: #0f0; font-family: 'JetBrains Mono', monospace;">
+            <div class="window-header" style="background: #333; color: #fff;">
+                <div class="window-title">💻 Terminal</div>
+                <div class="window-controls">
+                    <button class="win-btn min" onclick="minimizeWindow('terminal')">_</button>
+                    <button class="win-btn max" onclick="maximizeWindow('terminal')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('terminal')">×</button>
+                </div>
+            </div>
+            <div class="window-body terminal-body">
+                <p>Welcome to SolèneOS Terminal.</p>
+                <p>Type 'help' for commands.</p>
+                <div class="terminal-line">
+                    <span class="prompt">user@soleneos:~$</span>
+                    <input type="text" id="terminal-input" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECT DETAILS WINDOWS (Popups for files) -->
+        <div id="window-project-btsplay" class="window" style="display: none; width: 600px;">
+            <div class="window-header">
+                <div class="window-title">📄 BTSPlay Details</div>
+                <div class="window-controls"><button class="win-btn close"
+                        onclick="closeWindow('project-btsplay')">×</button></div>
+            </div>
+            <div class="window-body">
+                <img src="images/projetBTSPlay.png" alt="BTSPlay" style="width:100%; border-radius: 8px;">
+                <h3>BTSPlay</h3>
+                <p>Multimedia management platform for audiovisual students.</p>
+                <p><strong>Tech:</strong> PHP, SQL, JS</p>
+            </div>
+        </div>
+        <!-- (Other project detail windows can be added similarly) -->
+
+    </main>
+
+    <!-- TASKBAR -->
+    <footer id="taskbar">
+        <div class="start-btn" onclick="toggleStartMenu()">
+            <img src="images/iconMS.ico" alt="Start">
+            <span>Start</span>
+        </div>
+        <div class="taskbar-apps" id="taskbar-apps">
+            <!-- Active apps will appear here -->
+        </div>
+        <div class="system-tray">
+            <span id="clock">12:00</span>
+        </div>
+    </footer>
+
+    <!-- START MENU -->
+    <div id="start-menu">
+        <div class="start-header">
+            <img src="images/profil2.png" alt="User">
+            <span>Solène Martin</span>
+        </div>
+        <div class="start-items">
+            <div class="start-item" onclick="openWindow('about')">👤 About Me</div>
+            <div class="start-item" onclick="openWindow('projects')">📁 Projects</div>
+            <div class="start-item" onclick="openWindow('skills')">⚡ Skills</div>
+            <div class="start-item" onclick="openWindow('contact')">📧 Contact</div>
+            <div class="start-divider"></div>
+            <div class="start-item" onclick="location.reload()">🔄 Restart</div>
+            <div class="start-item" onclick="alert('Shutting down... just kidding!')">🛑 Shutdown</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
